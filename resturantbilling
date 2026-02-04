@@ -1,0 +1,124 @@
+#include <stdio.h>
+
+int main() {
+    int choice = 0, qty;
+    int preBook, partyChoice;
+    float total = 0, gst, discount = 0;
+    char receipt;
+
+    printf("===== RESTAURANT BILLING SYSTEM =====\n");
+
+    // Pre-booking
+    printf("Did you pre-book the table? (1-Yes / 2-No): ");
+    scanf("%d", &preBook);
+
+    if (preBook == 1) {
+        discount = 0.10; // 10% discount
+        printf("Pre-booking discount applied (10%%)\n");
+    }
+
+    // Party booking
+    printf("\nParty Type:\n");
+    printf("1. Birthday Party (Rs 2000)\n");
+    printf("2. Kitty Party (Rs 1500)\n");
+    printf("3. No Party\n");
+    scanf("%d", &partyChoice);
+
+    if (partyChoice == 1)
+        total += 2000;
+    else if (partyChoice == 2)
+        total += 1500;
+
+    while (choice != 9) {
+        printf("\n----- MENU -----\n");
+        printf("1. Veg Thali        - Rs 150\n");
+        printf("2. Non-Veg Thali    - Rs 250\n");
+        printf("3. Pizza (Veg)      - Rs 200\n");
+        printf("4. Chicken Burger   - Rs 180\n");
+        printf("5. Pasta (Veg)      - Rs 150\n");
+        printf("6. Maggie (Veg)     - Rs 60\n");
+        printf("7. Coffee           - Rs 50\n");
+        printf("8. Tea              - Rs 30\n");
+        printf("9. Bill & Exit\n");
+
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice) {
+
+            case 1:
+                printf("Enter quantity: ");
+                scanf("%d", &qty);
+                total += qty * 150;
+                break;
+
+            case 2:
+                printf("Enter quantity: ");
+                scanf("%d", &qty);
+                total += qty * 250;
+                break;
+
+            case 3:
+                printf("Enter quantity: ");
+                scanf("%d", &qty);
+                total += qty * 200;
+                break;
+
+            case 4:
+                printf("Enter quantity: ");
+                scanf("%d", &qty);
+                total += qty * 180;
+                break;
+
+            case 5:
+                printf("Enter quantity: ");
+                scanf("%d", &qty);
+                total += qty * 150;
+                break;
+
+            case 6:
+                printf("Enter quantity: ");
+                scanf("%d", &qty);
+                total += qty * 60;
+                break;
+
+            case 7:
+                printf("Enter quantity: ");
+                scanf("%d", &qty);
+                total += qty * 50;
+                break;
+
+            case 8:
+                printf("Enter quantity: ");
+                scanf("%d", &qty);
+                total += qty * 30;
+                break;
+
+            case 9:
+                if (discount > 0)
+                    total = total - (total * discount);
+
+                gst = total * 0.05;
+
+                printf("\nDo you want receipt? (Y/N): ");
+                scanf(" %c", &receipt);
+
+                if (receipt == 'Y' || receipt == 'y') {
+                    printf("\n----- RECEIPT -----\n");
+                    printf("Food + Party Charges: Rs %.2f\n", total);
+                    printf("GST (5%%): Rs %.2f\n", gst);
+                    printf("Total Amount: Rs %.2f\n", total + gst);
+                    printf("-------------------\n");
+                    printf("Thank you! Visit Again 😊\n");
+                } else {
+                    printf("\nTotal Amount to Pay: Rs %.2f\n", total + gst);
+                }
+                break;
+
+            default:
+                printf("Invalid choice! Try again.\n");
+        }
+    }
+
+    return 0;
+}
